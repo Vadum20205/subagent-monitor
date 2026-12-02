@@ -16,9 +16,9 @@ const isLive = (s: string) => s === 'running' || s === 'pending' || s === 'waiti
 export const register: Register = on => {
   let timer: { cancel: () => void } | undefined
 
-  on('session.start', async ($, e, next) => {
-    timer?.cancel()
-    timer = $.clock.every(1000, async () => {
+  const ensureTimer = ($: any) => {
+    if (timer) return
+    timer = $.clock.every(500, async () => {
       const t = await $.clock.now()
       const list = await $.agent.list()
       const known = new Map((await read($, agents)).map(r => [r.id, r]))
@@ -52,11 +52,17 @@ export const register: Register = on => {
       if (changed) await update($, agents, () => [...known.values()])
       if (anyLive) await update($, now, () => t)
     })
+  }
 
+  on('session.start', async ($, e, next) => {
+    timer?.cancel()
+    timer = undefined
+    ensureTimer($)
     return next(e)
   })
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    ensureTimer($)
     const list = await read($, agents)
     if (e.props.hasSurvey || list.length === 0) return next(e)
 

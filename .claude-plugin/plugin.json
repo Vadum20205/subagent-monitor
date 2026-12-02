@@ -1,0 +1,1 @@
+{ "name": "subagent-monitor", "version": "0.1.0", "description": "Band above the prompt: running and finished subagents, their models and run time.", "types": "./types/index.d.ts" }

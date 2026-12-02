@@ -1,0 +1,5 @@
+{
+  "name": "subagent-monitor",
+  "owner": { "name": "subagent-monitor" },
+  "plugins": [{ "name": "subagent-monitor", "source": "./" }]
+}

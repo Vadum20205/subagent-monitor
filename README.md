@@ -1,32 +1,36 @@
 # subagent-monitor
 
-A Claude Code mod that shows subagent activity in a band above the prompt:
-how many subagents are running, how many have finished, how many there were
-in total, which models they ran on, and how long they have worked. Each
-subagent that is running right now gets its own line with its type, model,
-elapsed time and task description. The timer updates every second.
+Мод для Claude Code, який показує активність субагентів у смужці над полем вводу:
+скільки субагентів зараз працює, скільки завершилось, скільки всього було,
+на яких моделях вони працювали і скільки часу. Кожен субагент, що працює
+просто зараз, має власний рядок: тип, модель, час роботи й опис завдання.
+Таймер оновлюється щосекунди.
 
-The history lives for the current session; a new session starts from zero.
-The mod reads only the session's own agent list and sends nothing anywhere.
+Історія зберігається лише в межах поточної сесії; нова сесія починається з нуля.
+Мод читає тільки список агентів власної сесії й нікуди нічого не надсилає.
 
-## Install
+## Встановлення
 
-At the prompt of a terminal session:
+У терміналі Claude Code:
 
 ```
 /plugin install subagent-monitor --marketplace Vadum20205/subagent-monitor
 ```
 
-From a shell:
+З оболонки:
 
 ```
 claude plugin install subagent-monitor --marketplace Vadum20205/subagent-monitor
 ```
 
-In the desktop app, where `/plugin` does not run: click + next to the prompt
-box, then Plugins, Add marketplace with `Vadum20205/subagent-monitor`, then Add plugin.
+У десктопному застосунку (де `/plugin` не працює): натисни «+» біля поля вводу,
+далі Plugins, Add marketplace з `Vadum20205/subagent-monitor`, потім Add plugin.
 
-## Files
+## Файли
 
-- `hooks/register.tsx`: the mod itself (a `ui.render` hook on `AbovePrompt` and a one-second timer).
-- `types/index.d.ts`: the type contract for the mod's session state.
+- `hooks/register.tsx` — сам мод (хук `ui.render` для `AbovePrompt` і таймер на одну секунду).
+- `types/index.d.ts` — контракт типів для стану мода в сесії.
+
+## Ліцензія
+
+MIT, див. `LICENSE`.

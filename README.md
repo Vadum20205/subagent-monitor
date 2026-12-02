@@ -14,17 +14,17 @@ The mod reads only the session's own agent list and sends nothing anywhere.
 At the prompt of a terminal session:
 
 ```
-/plugin install subagent-monitor --marketplace <owner>/<repo>
+/plugin install subagent-monitor --marketplace Vadum20205/subagent-monitor
 ```
 
 From a shell:
 
 ```
-claude plugin install subagent-monitor --marketplace <owner>/<repo>
+claude plugin install subagent-monitor --marketplace Vadum20205/subagent-monitor
 ```
 
 In the desktop app, where `/plugin` does not run: click + next to the prompt
-box, then Plugins, Add marketplace with `<owner>/<repo>`, then Add plugin.
+box, then Plugins, Add marketplace with `Vadum20205/subagent-monitor`, then Add plugin.
 
 ## Files
 
